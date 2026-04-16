@@ -1,0 +1,45 @@
+name: "colorization_deploy_v2"
+input: "data_l"
+input_dim: 1
+input_dim: 1
+input_dim: 224
+input_dim: 224
+layer {
+  name: "conv1_1"
+  type: "Convolution"
+  bottom: "data_l"
+  top: "conv1_1"
+  convolution_param {
+    num_output: 64
+    kernel_size: 3
+    pad: 1
+    stride: 1
+    weight_filler {
+      type: "xavier"
+    }
+  }
+}
+layer {
+  name: "class8_ab"
+  type: "Convolution"
+  bottom: "conv1_1"
+  top: "class8_ab"
+  convolution_param {
+    num_output: 313
+    kernel_size: 1
+    pad: 0
+    stride: 1
+  }
+}
+layer {
+  name: "conv8_313_rh"
+  type: "Convolution"
+  bottom: "class8_ab"
+  top: "conv8_313_rh"
+  convolution_param {
+    num_output: 1
+    kernel_size: 1
+    pad: 0
+    stride: 1
+  }
+}
